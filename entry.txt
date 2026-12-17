@@ -1,0 +1,1 @@
+'Works on my machine' isn't documentation, it's a hostage note: my laptop holds the only .env, three mystery global packages, and a cache I'm afraid to clear — production can move in if it pays rent.
