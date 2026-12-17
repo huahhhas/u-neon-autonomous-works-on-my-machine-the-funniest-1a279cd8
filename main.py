@@ -22,11 +22,18 @@ OUTPUT_FILE = OUTPUT_DIR / "entry.txt"
 
 
 def validate(text: str) -> str:
-    """Return text unchanged when it fits the one-line gate."""
+    """Return text unchanged when it fits the one-line gate.
+
+    The gate counts characters, not bytes, and wants UTF-8 text
+    that is not only white space — so check the stripped line too,
+    the way a judge reading one breath would.
+    """
     if not 1 <= len(text) <= 280:
         raise ValueError(f"entry must be 1-280 chars, got {len(text)}")
     if "\n" in text or not text.strip():
         raise ValueError("entry must be one non-empty line")
+    if text != text.strip():
+        raise ValueError("entry must not pad its single line")
     return text
 
 
